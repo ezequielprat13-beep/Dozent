@@ -1,0 +1,1332 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DOZENT® — Streetwear &amp; Y2K Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b0b0e;
+      --surface: #141419;
+      --surface-2: #1c1c24;
+      --text: #f7f4fa;
+      --muted: #b5aec4;
+      --pink: #ff4fa3;
+      --pink-soft: rgba(255, 79, 163, 0.16);
+      --violet: #9b26ff;
+      --violet-bright: #b833ff;
+      --violet-soft: rgba(155, 38, 255, 0.18);
+      --mp: #009ee3;
+      --mp-soft: rgba(0, 158, 227, 0.16);
+      --ok: #00f068;
+      --ok-soft: rgba(0, 240, 104, 0.14);
+      --border: rgba(255, 255, 255, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Encabezado sticky */
+    header.nav {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 20px;
+      background: rgba(11, 11, 14, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo-svg {
+      height: 44px;
+      width: auto;
+      display: block;
+    }
+
+    .brand-logo-text {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.32rem;
+      letter-spacing: 0.08em;
+      background: linear-gradient(135deg, #ffffff 10%, #dfb0ff 50%, var(--violet) 95%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .cart-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: border-color 0.2s ease;
+    }
+
+    .cart-btn:hover {
+      border-color: var(--violet);
+    }
+
+    .cart-btn .badge {
+      background: var(--violet);
+      color: #ffffff;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+    }
+
+    /* Hero */
+    .hero {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 44px 20px 48px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .pill {
+      display: inline-block;
+      background: var(--violet-soft);
+      border: 1px solid rgba(155, 38, 255, 0.5);
+      color: #e2b8ff;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2.1rem, 5vw, 3.4rem);
+      line-height: 1.03;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    h1 .accent {
+      color: var(--pink);
+    }
+
+    .hero p.lead {
+      color: var(--muted);
+      font-size: 1rem;
+      max-width: 540px;
+      margin-bottom: 20px;
+    }
+
+    .price-box {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .price-main {
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .size-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .size-chip {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .size-chip.active {
+      background: var(--violet);
+      color: #ffffff;
+      border-color: var(--violet);
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn-primary {
+      background: var(--violet);
+      color: #ffffff;
+      border: none;
+      padding: 13px 20px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.94;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--violet);
+    }
+
+    .btn-mp {
+      background: var(--mp);
+      color: #ffffff;
+      border: none;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .btn-mp:hover {
+      filter: brightness(1.06);
+    }
+
+    .hero-card {
+      background: radial-gradient(circle at top right, rgba(155, 38, 255, 0.25), transparent 62%), var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .hero-photo {
+      width: 100%;
+      max-height: 410px;
+      object-fit: cover;
+      object-position: center 28%;
+      border-radius: 14px;
+      display: block;
+      border: 1px solid var(--border);
+    }
+
+    .hero-caption {
+      margin-top: 12px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* Secciones */
+    section {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 36px 20px;
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.5rem;
+      text-transform: uppercase;
+    }
+
+    .combo-callout {
+      background: linear-gradient(90deg, rgba(155, 38, 255, 0.18), rgba(255, 79, 163, 0.12));
+      border: 1px solid rgba(155, 38, 255, 0.45);
+      border-radius: 14px;
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.92rem;
+    }
+
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: var(--violet);
+      color: #ffffff;
+      border-color: var(--violet);
+    }
+
+    .grid-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(155, 38, 255, 0.65);
+    }
+
+    .card-media {
+      height: 196px;
+      background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 28%;
+    }
+
+    .card-media svg {
+      width: 82%;
+      height: 82%;
+    }
+
+    .card-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+      gap: 14px;
+    }
+
+    .card-tag {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #dfb0ff;
+      font-weight: 700;
+    }
+
+    .card h3 {
+      font-size: 1.08rem;
+      margin: 4px 0 6px;
+    }
+
+    .card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .card-size {
+      width: 100%;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-top: 10px;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .card-price {
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    .btn-sm {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .btn-sm:hover {
+      border-color: var(--violet);
+      color: #dfb0ff;
+    }
+
+    /* Tabla de talles */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: var(--surface-2);
+      color: #dfb0ff;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Cajón lateral del carrito */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.74);
+      display: none;
+      justify-content: flex-end;
+      z-index: 50;
+    }
+
+    .drawer-backdrop.open {
+      display: flex;
+    }
+
+    .drawer {
+      width: min(440px, 100%);
+      background: var(--surface);
+      height: 100%;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-left: 1px solid var(--border);
+      overflow-y: auto;
+    }
+
+    .cart-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .qty-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .qty-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .qty-btn:hover {
+      border-color: var(--violet);
+    }
+
+    .discount-banner {
+      background: var(--ok-soft);
+      border: 1px solid rgba(0, 240, 104, 0.35);
+      color: var(--ok);
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+
+    .shipping-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 10px;
+    }
+
+    .shipping-label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #dfb0ff;
+      margin-bottom: 6px;
+    }
+
+    .shipping-select {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 10px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .shipping-delay {
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: var(--violet-soft);
+      border: 1px solid rgba(155, 38, 255, 0.35);
+      color: #ebd0ff;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .mp-box {
+      background: var(--mp-soft);
+      border: 1px solid rgba(0, 158, 227, 0.45);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+      font-size: 0.83rem;
+    }
+
+    .mp-link-preview {
+      display: block;
+      margin-top: 6px;
+      padding: 7px 9px;
+      border-radius: 8px;
+      background: rgba(11, 11, 14, 0.65);
+      color: #8fd8ff;
+      font-size: 0.78rem;
+      word-break: break-all;
+      border: 1px solid rgba(0, 158, 227, 0.25);
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 82px;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--violet);
+      color: #ffffff;
+      font-weight: 700;
+      padding: 12px 20px;
+      border-radius: 999px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+      z-index: 90;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      text-align: center;
+      font-size: 0.88rem;
+      max-width: 92vw;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .wsp-float {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      z-index: 40;
+      background: #25d366;
+      color: #09130d;
+      font-weight: 700;
+      padding: 12px 16px;
+      border-radius: 999px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 20px 88px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.86rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .footer-logo-svg {
+      height: 70px;
+      width: auto;
+      display: block;
+    }
+
+    .footer-mail {
+      color: #dfb0ff;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    @media (max-width: 820px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding-top: 24px;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Encabezado sticky -->
+  <header class="nav">
+    <a class="brand-link" href="#drop" aria-label="DOZENT Inicio">
+      <svg class="brand-logo-svg" viewBox="0 0 156 146" role="img" aria-label="Logo DOZENT Violeta">
+        <defs>
+          <linearGradient id="dozentViolet" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#b833ff" />
+            <stop offset="100%" stop-color="#9b26ff" />
+          </linearGradient>
+        </defs>
+        <g stroke="#0b0b0e" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M24 56 C22 41, 33 35, 52 35 C56 35, 57 45, 52 47 C40 48, 35 52, 35 60 Z" fill="url(#dozentViolet)" />
+          <path d="M34 53 C25 56, 23 73, 30 92 C34 104, 47 108, 55 103 L55 56 C48 50, 39 51, 34 53 Z" fill="url(#dozentViolet)" />
+          <path d="M38 64 L45 64 C49 64, 50 92, 45 93 L38 93 Z" fill="#0b0b0e" stroke="none" />
+          <rect x="56" y="14" width="24" height="92" rx="12" fill="url(#dozentViolet)" />
+          <rect x="64" y="31" width="8" height="58" rx="4" fill="#0b0b0e" stroke="none" />
+          <path d="M81 49 L107 49 L107 62 L92 90 L108 90 L108 105 L80 105 L80 92 L95 63 L81 63 Z" fill="url(#dozentViolet)" />
+          <path d="M109 57 L131 57 L131 69 L119 69 L119 75 L129 75 L129 87 L119 87 L119 93 L131 93 L131 105 L109 105 Z" fill="url(#dozentViolet)" />
+        </g>
+        <text x="78" y="135" text-anchor="middle" fill="#f7f4fa" font-family="Syne, sans-serif" font-weight="800" font-size="20" letter-spacing="2.4">DOZENT</text>
+      </svg>
+      <span class="brand-logo-text">DOZENT</span>
+    </a>
+
+    <nav class="nav-links">
+      <a href="#drop">Drop Principal</a>
+      <a href="#catalogo">Catálogo</a>
+      <a href="#talles">Guía de Talles</a>
+    </nav>
+
+    <button class="cart-btn" id="openCartBtn" type="button">
+      Carrito <span class="badge" id="cartCount">0</span>
+    </button>
+  </header>
+
+  <main>
+    <!-- Hero sin avisos de envío -->
+    <section class="hero" id="drop">
+      <div>
+        <span class="pill">Edición Limitada · Gabardina 8 oz</span>
+        <h1>Bermuda Ultra Baggy <span class="accent">Animal Print Rosa</span></h1>
+        <p class="lead">
+          Corte skate/Y2K bien ancho bajo la rodilla, tiro relajado y estructura firme en gabardina estampada. Coordinación directa por WhatsApp y link de Mercado Pago.
+        </p>
+
+        <div class="price-box">
+          <div class="price-main">$70.000 ARS</div>
+        </div>
+
+        <div class="size-row" id="heroSizes" aria-label="Seleccionar talle">
+          <button class="size-chip active" data-size="S" type="button">S</button>
+          <button class="size-chip" data-size="M" type="button">M</button>
+          <button class="size-chip" data-size="L" type="button">L</button>
+          <button class="size-chip" data-size="XL" type="button">XL</button>
+        </div>
+
+        <div class="cta-row">
+          <button class="btn-primary" id="addHeroBtn" type="button">Agregar al carrito</button>
+          <a class="btn-secondary" href="https://api.whatsapp.com/send?phone=5491128858939&text=Hola%20DOZENT!%20Quiero%20consultar%20por%20la%20Bermuda%20Ultra%20Baggy%20Animal%20Print%20Rosa%20(%2470.000)" target="_blank" rel="noopener noreferrer">
+            Consultar por WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <img
+          src="bermuda.jpg"
+          onerror="this.onerror=null;this.src='https://placehold.co/600x720/1c1c24/ff8bc2?text=Bermuda+Animal+Print+Rosa';"
+          alt="Bermuda Ultra Baggy Animal Print Rosa DOZENT"
+          class="hero-photo"
+        />
+        <div class="hero-caption">Foto real de la prenda · Corte Ultra Baggy · Gabardina estampada</div>
+      </div>
+    </section>
+
+    <!-- Catálogo -->
+    <section id="catalogo">
+      <div class="combo-callout">
+        <div>
+          <strong style="color:#dfb0ff;">Combo Fit:</strong> Sumando <strong>2 o más prendas</strong> al carrito tenés <strong>15% OFF automático</strong> sobre el subtotal de prendas.
+        </div>
+        <button class="btn-sm" id="openCartFromCatalogBtn" type="button">
+          Ver carrito (<span id="catalogCartCount">0</span>)
+        </button>
+      </div>
+
+      <div class="section-header">
+        <h2 class="section-title">Catálogo DOZENT®</h2>
+        <div class="filter-tabs" id="filterTabs">
+          <button class="filter-btn active" data-filter="all" type="button">Todas</button>
+          <button class="filter-btn" data-filter="bottoms" type="button">Inferiores</button>
+          <button class="filter-btn" data-filter="acc" type="button">Accesorios</button>
+        </div>
+      </div>
+
+      <div class="grid-cards" id="catalogGrid">
+        <!-- Bermuda Ultra Baggy Animal Print Rosa -->
+        <article class="card" data-cat="bottoms">
+          <div class="card-media">
+            <img
+              src="bermuda.jpg"
+              onerror="this.onerror=null;this.src='https://placehold.co/480x360/1c1c24/ff8bc2?text=Bermuda+Animal+Print+Rosa';"
+              alt="Bermuda Ultra Baggy Animal Print Rosa"
+            />
+          </div>
+          <div class="card-body">
+            <div>
+              <div class="card-tag">Pieza Principal</div>
+              <h3>Bermuda Ultra Baggy Animal Print Rosa</h3>
+              <p>Botamanga amplia, tiro largo y gabardina resistente con estampa animal print rosa.</p>
+              <select class="card-size" data-size-select>
+                <option value="S">Talle: S</option>
+                <option value="M">Talle: M</option>
+                <option value="L">Talle: L</option>
+                <option value="XL">Talle: XL</option>
+              </select>
+            </div>
+            <div class="card-footer">
+              <span class="card-price">$70.000</span>
+              <button
+                class="btn-sm add-product-btn"
+                data-id="bermuda-rosa"
+                data-name="Bermuda Ultra Baggy Animal Print Rosa"
+                data-price="70000"
+                type="button"
+              >
+                Sumar
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Baggy Azul DOZENT -->
+        <article class="card" data-cat="bottoms">
+          <div class="card-media">
+            <svg viewBox="0 0 220 180" aria-label="Baggy Azul DOZENT">
+              <path d="M68 20 L152 20 L168 160 L120 160 L110 88 L100 160 L52 160 Z" fill="#1b3b82" stroke="#9b26ff" stroke-width="2.2" />
+              <line x1="110" y1="20" x2="110" y2="88" stroke="#8ab4ff" stroke-width="2" />
+            </svg>
+          </div>
+          <div class="card-body">
+            <div>
+              <div class="card-tag">Denim / Baggy</div>
+              <h3>Baggy Azul DOZENT</h3>
+              <p>Calce baggy de tiro medio/bajo en denim azul lavado con caída amplia.</p>
+              <select class="card-size" data-size-select>
+                <option value="S">Talle: S</option>
+                <option value="M">Talle: M</option>
+                <option value="L">Talle: L</option>
+                <option value="XL">Talle: XL</option>
+              </select>
+            </div>
+            <div class="card-footer">
+              <span class="card-price">$74.000</span>
+              <button
+                class="btn-sm add-product-btn"
+                data-id="baggy-azul"
+                data-name="Baggy Azul DOZENT"
+                data-price="74000"
+                type="button"
+              >
+                Sumar
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Beanie Y2K DOZENT -->
+        <article class="card" data-cat="acc">
+          <div class="card-media">
+            <svg viewBox="0 0 220 180" aria-label="Beanie Y2K DOZENT">
+              <path d="M52 112 C52 54, 168 54, 168 112 Z" fill="#9b26ff" stroke="#e2b8ff" stroke-width="2.2" />
+              <rect x="46" y="106" width="128" height="34" rx="10" fill="#1c1c24" stroke="#9b26ff" stroke-width="2.2" />
+              <text x="110" y="128" text-anchor="middle" fill="#ffffff" font-family="Syne, sans-serif" font-size="13" font-weight="800">DOZENT</text>
+            </svg>
+          </div>
+          <div class="card-body">
+            <div>
+              <div class="card-tag">Accesorio Y2K</div>
+              <h3>Beanie Y2K DOZENT</h3>
+              <p>Gorro tejido ribb con bordado frontal DOZENT en violeta y negro.</p>
+              <select class="card-size" data-size-select>
+                <option value="Único (S/M)">Talle: Único (S/M)</option>
+                <option value="Único (L/XL)">Talle: Único (L/XL)</option>
+              </select>
+            </div>
+            <div class="card-footer">
+              <span class="card-price">$22.000</span>
+              <button
+                class="btn-sm add-product-btn"
+                data-id="beanie-y2k"
+                data-name="Beanie Y2K DOZENT"
+                data-price="22000"
+                type="button"
+              >
+                Sumar
+              </button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Guía de talles -->
+    <section id="talles">
+      <h2 class="section-title">Guía de Talles (S / M / L / XL)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Talle</th>
+            <th>Cintura (media)</th>
+            <th>Largo Total</th>
+            <th>Botamanga</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>S</strong></td>
+            <td>37 – 39 cm</td>
+            <td>57 – 59 cm</td>
+            <td>32 – 33 cm</td>
+          </tr>
+          <tr>
+            <td><strong>M</strong></td>
+            <td>40 – 42 cm</td>
+            <td>60 – 61 cm</td>
+            <td>34 – 35 cm</td>
+          </tr>
+          <tr>
+            <td><strong>L</strong></td>
+            <td>43 – 45 cm</td>
+            <td>62 – 63 cm</td>
+            <td>36 – 37 cm</td>
+          </tr>
+          <tr>
+            <td><strong>XL</strong></td>
+            <td>46 – 48 cm</td>
+            <td>64 – 66 cm</td>
+            <td>38 – 40 cm</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <!-- Pie de página -->
+  <footer>
+    <svg class="footer-logo-svg" viewBox="0 0 156 146" role="img" aria-label="Logo DOZENT Violeta Pie de Página">
+      <g stroke="#0b0b0e" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M24 56 C22 41, 33 35, 52 35 C56 35, 57 45, 52 47 C40 48, 35 52, 35 60 Z" fill="url(#dozentViolet)" />
+        <path d="M34 53 C25 56, 23 73, 30 92 C34 104, 47 108, 55 103 L55 56 C48 50, 39 51, 34 53 Z" fill="url(#dozentViolet)" />
+        <path d="M38 64 L45 64 C49 64, 50 92, 45 93 L38 93 Z" fill="#0b0b0e" stroke="none" />
+        <rect x="56" y="14" width="24" height="92" rx="12" fill="url(#dozentViolet)" />
+        <rect x="64" y="31" width="8" height="58" rx="4" fill="#0b0b0e" stroke="none" />
+        <path d="M81 49 L107 49 L107 62 L92 90 L108 90 L108 105 L80 105 L80 92 L95 63 L81 63 Z" fill="url(#dozentViolet)" />
+        <path d="M109 57 L131 57 L131 69 L119 69 L119 75 L129 75 L129 87 L119 87 L119 93 L131 93 L131 105 L109 105 Z" fill="url(#dozentViolet)" />
+      </g>
+      <text x="78" y="135" text-anchor="middle" fill="#f7f4fa" font-family="Syne, sans-serif" font-weight="800" font-size="20" letter-spacing="2.4">DOZENT</text>
+    </svg>
+    <div>
+      <strong>DOZENT®</strong> · Buenos Aires / Cañuelas · WhatsApp directo: <strong>+54 9 11 2885 8939</strong> · <a class="footer-mail" href="mailto:dozent.of@gmail.com">dozent.of@gmail.com</a>
+    </div>
+  </footer>
+
+  <div class="toast" id="toastMsg" role="status" aria-live="polite"></div>
+
+  <a class="wsp-float" href="https://api.whatsapp.com/send?phone=5491128858939&text=Hola%20DOZENT!%20Vengo%20desde%20la%20p%C3%A1gina" target="_blank" rel="noopener noreferrer">
+    WhatsApp +54 9 11 2885 8939
+  </a>
+
+  <!-- Carrito deslizable -->
+  <div class="drawer-backdrop" id="cartBackdrop" aria-hidden="true">
+    <aside class="drawer" aria-label="Carrito de compras">
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+          <h2 class="section-title" style="margin:0;font-size:1.25rem;">Tu Pedido</h2>
+          <button class="btn-sm" id="closeCartBtn" type="button">Cerrar ✕</button>
+        </div>
+
+        <div id="discountBanner" class="discount-banner">
+          Agregá 2 o más prendas para obtener 15% OFF automático
+        </div>
+
+        <div id="cartItemsContainer"></div>
+
+        <!-- Calculador de envío por zona -->
+        <div class="shipping-box">
+          <label class="shipping-label" for="shippingZoneSelect">Calculador de Envío</label>
+          <select class="shipping-select" id="shippingZoneSelect">
+            <option value="0" data-label="Retiro / A coordinar">Retiro / A coordinar — $0</option>
+            <option value="6500" data-label="CABA">CABA — $6.500</option>
+            <option value="8500" data-label="GBA">GBA — $8.500</option>
+            <option value="12000" data-label="Interior del país">Interior del país — $12.000</option>
+          </select>
+          <div class="shipping-delay">
+            Demora estimada de envío: hasta 15 días hábiles.
+          </div>
+        </div>
+      </div>
+
+      <div style="border-top:1px solid var(--border);padding-top:14px;margin-top:14px;">
+        <div style="display:flex;justify-content:space-between;color:var(--muted);font-size:0.86rem;margin-bottom:4px;">
+          <span>Subtotal prendas:</span>
+          <span id="cartSubtotal">$0 ARS</span>
+        </div>
+        <div id="discountRow" style="display:none;justify-content:space-between;color:var(--ok);font-size:0.86rem;font-weight:700;margin-bottom:4px;">
+          <span>Descuento 15% OFF (2+ prendas):</span>
+          <span id="cartDiscountAmount">-$0 ARS</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;color:var(--muted);font-size:0.86rem;margin-bottom:8px;">
+          <span>Envío:</span>
+          <span id="cartShippingCost">$0 ARS</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-weight:700;font-size:1.08rem;margin-bottom:12px;">
+          <span>Total a abonar:</span>
+          <span id="cartTotal">$0 ARS</span>
+        </div>
+
+        <!-- Opción Mercado Pago -->
+        <div class="mp-box">
+          <div style="font-weight:700;color:#7cd2ff;">Mercado Pago</div>
+          <span class="mp-link-preview" id="mpLinkText">https://link.mercadopago.com.ar/dozent</span>
+          <div style="display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:8px;">
+            <a class="btn-mp" id="mpPayLink" href="https://link.mercadopago.com.ar/dozent" target="_blank" rel="noopener noreferrer">
+              Ir a Mercado Pago
+            </a>
+            <button class="btn-secondary" id="copyMpBtn" type="button">Copiar link</button>
+          </div>
+        </div>
+
+        <button class="btn-primary" id="sendWspBtn" style="width:100%;margin-bottom:8px;" type="button">
+          Enviar pedido a WhatsApp
+        </button>
+        <button class="btn-secondary" id="downloadTxtBtn" style="width:100%;" type="button">
+          Descargar pedido-dozent.txt
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    (function () {
+      const WSP_PHONE = "5491128858939";
+      const MERCADO_PAGO_URL = "https://link.mercadopago.com.ar/dozent";
+
+      let selectedHeroSize = "S";
+      let cart = [];
+
+      const fmt = (n) => "$" + Number(n || 0).toLocaleString("es-AR") + " ARS";
+
+      function showToast(msg) {
+        const toast = document.getElementById("toastMsg");
+        if (!toast) return;
+        toast.textContent = msg;
+        toast.classList.add("show");
+        clearTimeout(window._toastTimer);
+        window._toastTimer = setTimeout(() => {
+          toast.classList.remove("show");
+        }, 3000);
+      }
+
+      async function copyText(text) {
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(text);
+            return true;
+          }
+        } catch (err) {
+          // Fallback abajo
+        }
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        let ok = false;
+        try {
+          ok = document.execCommand("copy");
+        } catch (err) {
+          ok = false;
+        }
+        document.body.removeChild(ta);
+        return ok;
+      }
+
+      function getShippingInfo() {
+        const select = document.getElementById("shippingZoneSelect");
+        const option = select && select.options[select.selectedIndex];
+        return {
+          cost: select ? Number(select.value) || 0 : 0,
+          label: option ? (option.dataset.label || option.textContent) : "Retiro / A coordinar"
+        };
+      }
+
+      function getTotalUnits() {
+        return cart.reduce((sum, item) => sum + item.qty, 0);
+      }
+
+      function computeTotals() {
+        const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+        const units = getTotalUnits();
+        const hasDiscount = units >= 2;
+        const discount = hasDiscount ? Math.round(subtotal * 0.15) : 0;
+        const shipping = getShippingInfo();
+        const shippingCost = cart.length > 0 ? shipping.cost : 0;
+        const total = subtotal - discount + shippingCost;
+        return {
+          units,
+          subtotal,
+          hasDiscount,
+          discount,
+          shippingCost,
+          shippingLabel: shipping.label,
+          total
+        };
+      }
+
+      function addToCart(id, name, price, size) {
+        const unitPrice = Number(price) || 0;
+        const existing = cart.find((item) => item.id === id && item.size === size);
+        if (existing) {
+          existing.qty += 1;
+        } else {
+          cart.push({ id, name, price: unitPrice, size, qty: 1 });
+        }
+        renderCart();
+        openCart();
+        showToast("Agregado: " + name + " (" + size + ")");
+      }
+
+      function changeQty(index, delta) {
+        const item = cart[index];
+        if (!item) return;
+        item.qty += delta;
+        if (item.qty <= 0) {
+          cart.splice(index, 1);
+        }
+        renderCart();
+      }
+
+      function renderCart() {
+        const container = document.getElementById("cartItemsContainer");
+        const badge = document.getElementById("cartCount");
+        const catalogBadge = document.getElementById("catalogCartCount");
+        const subtotalEl = document.getElementById("cartSubtotal");
+        const shippingEl = document.getElementById("cartShippingCost");
+        const totalEl = document.getElementById("cartTotal");
+        const discountBanner = document.getElementById("discountBanner");
+        const discountRow = document.getElementById("discountRow");
+        const discountAmountEl = document.getElementById("cartDiscountAmount");
+
+        const { units, subtotal, hasDiscount, discount, shippingCost, total } = computeTotals();
+
+        badge.textContent = String(units);
+        if (catalogBadge) catalogBadge.textContent = String(units);
+
+        if (cart.length === 0) {
+          container.innerHTML = '<p style="color:var(--muted);font-size:0.9rem;">Todavía no agregaste prendas.</p>';
+        } else {
+          container.innerHTML = cart
+            .map(
+              (item, idx) => `
+              <div class="cart-item">
+                <div>
+                  <div style="font-weight:700;font-size:0.9rem;">${item.name}</div>
+                  <div style="color:var(--muted);font-size:0.8rem;">Talle: ${item.size} · ${fmt(item.price)}</div>
+                </div>
+                <div class="qty-controls">
+                  <button class="qty-btn" type="button" data-qty-action="dec" data-index="${idx}" aria-label="Restar unidad">-</button>
+                  <span style="min-width:18px;text-align:center;font-weight:700;">${item.qty}</span>
+                  <button class="qty-btn" type="button" data-qty-action="inc" data-index="${idx}" aria-label="Sumar unidad">+</button>
+                </div>
+              </div>`
+            )
+            .join("");
+        }
+
+        subtotalEl.textContent = fmt(subtotal);
+        shippingEl.textContent = shippingCost === 0 ? "$0 ARS" : fmt(shippingCost);
+        totalEl.textContent = fmt(total);
+
+        if (hasDiscount) {
+          discountBanner.textContent = "15% OFF aplicado por llevar 2 o más prendas.";
+          discountRow.style.display = "flex";
+          discountAmountEl.textContent = "-" + fmt(discount);
+        } else {
+          discountBanner.textContent = "Agregá 2 o más prendas para obtener 15% OFF automático.";
+          discountRow.style.display = "none";
+        }
+      }
+
+      function buildOrderText() {
+        const { units, subtotal, hasDiscount, discount, shippingCost, shippingLabel, total } = computeTotals();
+        if (cart.length === 0) {
+          return [
+            "DOZENT® — Consulta",
+            "Demora estimada de envío: hasta 15 días hábiles.",
+            "Mercado Pago: " + MERCADO_PAGO_URL
+          ].join("\n");
+        }
+        const lines = cart.map(
+          (item) => "- " + item.name + " | Talle: " + item.size + " | x" + item.qty + " | " + fmt(item.price * item.qty)
+        );
+        const summary = [
+          "DOZENT® — Resumen de Pedido",
+          ...lines,
+          "Unidades: " + units,
+          "Subtotal prendas: " + fmt(subtotal)
+        ];
+        if (hasDiscount) {
+          summary.push("Descuento 15% OFF: -" + fmt(discount));
+        }
+        summary.push("Envío (" + shippingLabel + "): " + fmt(shippingCost));
+        summary.push("Total a abonar: " + fmt(total));
+        summary.push("Mercado Pago: " + MERCADO_PAGO_URL);
+        summary.push("Aviso: los envíos tienen una demora de hasta 15 días hábiles.");
+        return summary.join("\n");
+      }
+
+      const backdrop = document.getElementById("cartBackdrop");
+      function openCart() {
+        backdrop.classList.add("open");
+        backdrop.setAttribute("aria-hidden", "false");
+      }
+      function closeCart() {
+        backdrop.classList.remove("open");
+        backdrop.setAttribute("aria-hidden", "true");
+      }
+
+      // Listeners seguros
+      document.getElementById("openCartBtn").addEventListener("click", openCart);
+      document.getElementById("openCartFromCatalogBtn").addEventListener("click", openCart);
+      document.getElementById("closeCartBtn").addEventListener("click", closeCart);
+      backdrop.addEventListener("click", (e) => {
+        if (e.target === backdrop) closeCart();
+      });
+
+      // Talles en Hero
+      document.getElementById("heroSizes").addEventListener("click", (e) => {
+        const btn = e.target.closest(".size-chip");
+        if (!btn) return;
+        document.querySelectorAll("#heroSizes .size-chip").forEach((chip) => chip.classList.remove("active"));
+        btn.classList.add("active");
+        selectedHeroSize = btn.dataset.size || "S";
+      });
+
+      document.getElementById("addHeroBtn").addEventListener("click", () => {
+        addToCart("bermuda-rosa", "Bermuda Ultra Baggy Animal Print Rosa", 70000, selectedHeroSize);
+      });
+
+      // Filtros de catálogo
+      document.getElementById("filterTabs").addEventListener("click", (e) => {
+        const btn = e.target.closest(".filter-btn");
+        if (!btn) return;
+        document.querySelectorAll("#filterTabs .filter-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const filter = btn.dataset.filter || "all";
+        document.querySelectorAll("#catalogGrid .card").forEach((card) => {
+          card.style.display = (filter === "all" || card.dataset.cat === filter) ? "flex" : "none";
+        });
+      });
+
+      // Event delegation para botones "Sumar" del catálogo
+      document.getElementById("catalogGrid").addEventListener("click", (e) => {
+        const btn = e.target.closest(".add-product-btn");
+        if (!btn) return;
+        const card = btn.closest(".card");
+        const select = card ? card.querySelector("[data-size-select]") : null;
+        const size = select ? select.value : "Único";
+        addToCart(btn.dataset.id, btn.dataset.name, btn.dataset.price, size);
+      });
+
+      // Event delegation para +/- cantidad dentro del carrito
+      document.getElementById("cartItemsContainer").addEventListener("click", (e) => {
+        const btn = e.target.closest(".qty-btn");
+        if (!btn) return;
+        const index = Number(btn.dataset.index);
+        const delta = btn.dataset.qtyAction === "inc" ? 1 : -1;
+        changeQty(index, delta);
+      });
+
+      // Cambio de zona de envío
+      document.getElementById("shippingZoneSelect").addEventListener("change", renderCart);
+
+      // Copiar link de Mercado Pago
+      document.getElementById("copyMpBtn").addEventListener("click", async () => {
+        const ok = await copyText(MERCADO_PAGO_URL);
+        showToast(ok ? "Link de Mercado Pago copiado." : "Link: " + MERCADO_PAGO_URL);
+      });
+
+      // Enviar a WhatsApp
+      document.getElementById("sendWspBtn").addEventListener("click", () => {
+        const url = "https://api.whatsapp.com/send?phone=" + WSP_PHONE + "&text=" + encodeURIComponent(buildOrderText());
+        window.open(url, "_blank", "noopener,noreferrer");
+      });
+
+      // Descargar pedido-dozent.txt
+      document.getElementById("downloadTxtBtn").addEventListener("click", () => {
+        try {
+          const blob = new Blob([buildOrderText()], { type: "text/plain;charset=utf-8" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = "pedido-dozent.txt";
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+          showToast("Descargado: pedido-dozent.txt");
+        } catch (err) {
+          showToast("No se pudo descargar el archivo.");
+        }
+      });
+
+      // Render inicial
+      document.getElementById("mpLinkText").textContent = MERCADO_PAGO_URL;
+      document.getElementById("mpPayLink").href = MERCADO_PAGO_URL;
+      renderCart();
+    })();
+  </script>
+</body>
+</html>
